@@ -1,6 +1,6 @@
 # PRD: Yaw Nana Gyamfi Prempeh Portfolio (Online CV)
 
-Version 1.9 · 8 Oct 2026 · Owner: Yaw Nana Gyamfi Prempeh (NGP-Dev)
+Version 1.10 · 17 Dec 2026 · Owner: Yaw Nana Gyamfi Prempeh (NGP-Dev)
 Build tool: Claude Code. Read `CLAUDE.md` first, then this file.
 
 ---
@@ -86,6 +86,14 @@ Contact lives in the footer and on Home. No separate page.
 - Each entry: company, country, mode (remote/hybrid/onsite), title, dates, 3 to 5 bullets, stack tags.
 - Bullets with a number must have `evidence` or be marked `internal: true` (shown without a link, max 1 per job).
 - Overlapping jobs must show a label: "Part-time" or "Contract". The build warns on any overlap without a label.
+- **Testimonials** at the bottom of the page. Static entries in `content/testimonials.ts`, validated with Zod (`Testimonial`, §9).
+  - Each shows the quote, then name, title and company, with the relationship in the date rail.
+  - Quotes appear exactly as the giver wrote them. Never edit, trim or humanize them.
+  - **Consent rule:** an entry shows only when `consent: true` and `verified: true`, in every environment, previews included. New entries start with both `false`.
+  - `consent` means the giver agreed to publish their name, title and quote. `verified` means the owner checked every field against what the giver sent.
+  - Names enter git only after the owner ticks a checklist for that person (CLAUDE.md rule 11). Until then, drafts stay in `private/`.
+  - No star ratings, form, database or client JS. Profile links are optional and none are used yet.
+  - If no entry is visible, the whole section, heading included, is hidden.
 
 ### 7.3 Projects
 - Grid with filters: All, Work, Client, Open Source.
@@ -202,6 +210,18 @@ const Cert = z.object({
   expires: z.string().optional(),
   validationNo: z.string().optional(),
   verifyUrl: z.string().url().optional(),
+});
+
+// content/schema.ts
+const Testimonial = z.object({
+  name: z.string().min(1),
+  role: z.string().min(1),              // the giver's title
+  company: z.string().min(1),
+  relationship: z.string().min(1),      // "Former employer and mentor", "Colleague"
+  quote: z.string().min(1),             // exactly as written
+  profileUrl: z.string().url().optional(),
+  consent: z.boolean(),                 // giver agreed to publish name, title and quote
+  verified: z.boolean(),                // owner checked every field
 });
 
 // content/design.ts
@@ -353,6 +373,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 - AuditTrack and on-premise-to-multi-cloud: dropped from the site (owner, 7 Oct). Boto3: Writing entry only. Three-tier: moved to Practice labs, credited to Aman Pathak. py-guardian-ops: "Other work" card only.
 - TKA: payments (Stripe, Paystack) are not built, so they are not listed.
 - Case studies render with `@next/mdx` (owner approved, 7 Oct).
+- Testimonials on /experience (owner, 17 Dec 2026): Dr. Fredrick Ayivor (CEO, Technology Excellence Services, former employer and mentor) and Prince Kofi Amofah (Lead Software Developer, Bosonit, colleague). Both agreed to publish name, title and quote. Ticked on PR #41. No profile links.
 - TES end date is Oct 2025, not Mar 2026 (owner, 17 Dec 2026). Site, /cv and the public CV PDF updated together.
 - `NGP-DEV` renamed to `devops-labs` (done 5 Oct, 9 branches verified). The new `NGP-DEV` repo is this portfolio.
 
