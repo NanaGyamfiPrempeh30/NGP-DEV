@@ -35,6 +35,11 @@ describe("Testimonial schema", () => {
 });
 
 describe("getTestimonials", () => {
+  it("shows both ticked entries (PR #41 checklist)", () => {
+    expect(getTestimonials().map((i) => i.company)).toEqual(["Technology Excellence Services", "Bosonit"]);
+  });
+
+
   it("keeps only entries with consent and verified both true", () => {
     const items = [
       base,
