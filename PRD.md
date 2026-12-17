@@ -233,7 +233,7 @@ Status key: ✅ verified · ❓ need owner input
 |---------|-------|------|-------|--------|
 | Bosonit (Spain), end client ECDC | DevSecOps Engineer | Contract, hybrid / remote from Ghana | Nov 2025 to Jan 2026 | ✅ |
 | Algo AI (Canada) | Lead DevOps Engineer | Part-time, remote | Aug 2025 to Oct 2025 | ✅ |
-| Technology Excellence Services (USA) | DevOps Engineer | Full-time, remote | May 2022 to Mar 2026 | ✅ |
+| Technology Excellence Services (USA) | DevOps Engineer | Full-time, remote | May 2022 to Oct 2025 | ✅ |
 | Blue Turtle Technologies (South Africa) | Platform Infrastructure Engineer | Full-time, remote | May 2020 to Apr 2022 | ✅ |
 | Millicom Tigo Ghana | Linux System Engineer | Onsite | Feb 2019 to Mar 2020 | ✅ |
 
@@ -353,6 +353,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 - AuditTrack and on-premise-to-multi-cloud: dropped from the site (owner, 7 Oct). Boto3: Writing entry only. Three-tier: moved to Practice labs, credited to Aman Pathak. py-guardian-ops: "Other work" card only.
 - TKA: payments (Stripe, Paystack) are not built, so they are not listed.
 - Case studies render with `@next/mdx` (owner approved, 7 Oct).
+- TES end date is Oct 2025, not Mar 2026 (owner, 17 Dec 2026). Site, /cv and the public CV PDF updated together.
 - `NGP-DEV` renamed to `devops-labs` (done 5 Oct, 9 branches verified). The new `NGP-DEV` repo is this portfolio.
 
 ### 11.2 Still open (not launch blockers)

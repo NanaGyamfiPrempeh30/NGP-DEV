@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { pdfPageCount, pdfText } from "../lib/pdf-text";
+import { formatRange } from "../lib/dates";
 import { jobs } from "./experience";
 import { skills } from "./skills";
 
@@ -63,6 +64,11 @@ describe("public CV PDF", () => {
     expect(text).not.toContain("Private work, no public link Private");
     expect(text.match(/Private work, no public link/g)?.length).toBe(1);
     expect(text).toContain("† Private work, no public link.");
+  });
+
+  it("shows every job's dates as the site does", () => {
+    for (const job of jobs) expect(text).toContain(formatRange(job.start, job.end));
+    expect(text).not.toContain("May 2022 to Mar 2026");
   });
 
   it("matches the site: every job claim and skill line is in it", () => {

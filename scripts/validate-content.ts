@@ -1,5 +1,6 @@
 import fs from "node:fs";
-import { Cert, Job, Lab, OtherWork } from "../content/schema";
+import { Cert, Job, Lab, OtherWork, Testimonial } from "../content/schema";
+import { testimonials } from "../content/testimonials";
 import { jobs } from "../content/experience";
 import { certs } from "../content/certs";
 import { labs } from "../content/labs";
@@ -42,6 +43,16 @@ for (const [i, a] of jobs.entries()) {
     if (overlaps && a.type === "full-time" && b.type === "full-time") {
       warn(`${a.company} and ${b.company} overlap with no part-time or contract label`);
     }
+  }
+}
+
+for (const [i, item] of testimonials.entries()) {
+  const result = Testimonial.safeParse(item);
+  if (!result.success) {
+    fail(`testimonials[${i}]: ${result.error.message}`);
+  }
+  if (!item.consent || !item.verified) {
+    warn(`testimonials[${i}] lacks consent or verified and will be hidden everywhere`);
   }
 }
 
