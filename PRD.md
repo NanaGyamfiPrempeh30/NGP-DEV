@@ -374,9 +374,9 @@ Link every profile directly. No verification needed; they are the owner's own UR
 - AuditTrack and on-premise-to-multi-cloud: dropped from the site (owner, 7 Oct). Boto3: Writing entry only. Three-tier: moved to Practice labs, credited to Aman Pathak. py-guardian-ops: "Other work" card only.
 - TKA: payments (Stripe, Paystack) are not built, so they are not listed.
 - Case studies render with `@next/mdx` (owner approved, 7 Oct).
-- Testimonials on /experience (owner, 17 Dec 2026): Dr. Fredrick Ayivor (Agentic AI Lead, Technology Excellence Services, former colleague and mentor) and Prince Kofi Amofah (Software Engineer, Bosonit, colleague). Both agreed to publish name, title and quote. Ticked on PR #41; titles and relationship corrected by the owner the same day. Quotes unchanged. LinkedIn links supplied by the owner; added once ticked.
+- Testimonials on /experience (owner, 17 Dec 2026): Dr. Fredrick Ayivor (Agentic AI Lead, Technology Excellence Services, former colleague and mentor) and Prince Kofi Amofah (Software Engineer, Bosonit, colleague). Both agreed to publish name, title and quote. Ticked on PR #41; titles and relationship corrected by the owner the same day. Quotes unchanged. LinkedIn links ticked on PR #44 and added; each links the giver's name.
 - Testimonials also shown on Home, below featured projects (owner, 17 Dec 2026).
-- Headline location is now "Remote · UTC+0 · Works with EU and US teams", replacing "Accra, Ghana · remote" (owner, 17 Dec 2026). JSON-LD drops its address.
+- Headline location is now "Remote · UTC+0 · Works with EU and US teams", replacing "Accra, Ghana · remote" (owner, 17 Dec 2026). JSON-LD keeps only `addressCountry: "GH"` (no city, nothing visible on any page; owner, 17 Dec 2026).
 - TES end date is Oct 2025, not Mar 2026 (owner, 17 Dec 2026). Site, /cv and the public CV PDF updated together.
 - `NGP-DEV` renamed to `devops-labs` (done 5 Oct, 9 branches verified). The new `NGP-DEV` repo is this portfolio.
 

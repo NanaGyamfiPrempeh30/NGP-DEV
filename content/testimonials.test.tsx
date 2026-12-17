@@ -41,6 +41,7 @@ describe("getTestimonials", () => {
       ["Agentic AI Lead", "Former colleague and mentor"],
       ["Software Engineer", "Colleague"],
     ]);
+    expect(getTestimonials().every((i) => i.profileUrl?.startsWith("https://www.linkedin.com/in/"))).toBe(true);
   });
 
 
