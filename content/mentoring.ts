@@ -42,7 +42,7 @@ export const mentoring: MentoringSeries | null = {
 export const mentors: Mentor[] = [
   {
     // Owner, 14 Oct 2026: exact wording. Name and words only: no link, employer, role, phone, email or dates.
-    name: "Dr Fredrick Ayivor",
+    name: "Dr. Fredrick Ayivor", // Full stop matches the testimonial (owner, 17 Dec 2026).
     words:
       " mentored me early in my DevOps career. He made sure I understood the principles behind DevOps and cloud engineering, not just the tools. I'm grateful for the work he put in.",
   },
