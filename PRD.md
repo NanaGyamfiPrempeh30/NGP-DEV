@@ -18,7 +18,7 @@ One public site that is the single source of truth for my career. Every claim on
 | # | Metric | Target |
 |---|--------|--------|
 | S1 | Every project and job bullet with a number has an evidence link | 100% (build fails otherwise) |
-| S2 | Lighthouse (mobile): Performance, Accessibility, Best Practices, SEO | All ≥ 95 |
+| S2 | Lighthouse on PageSpeed Insights (mobile), public production URL: Performance, Accessibility, Best Practices, SEO | All ≥ 95 |
 | S3 | Time for a recruiter to reach a repo or article from the home page | ≤ 2 clicks |
 | S4 | Dates, titles and schools match the downloadable CV exactly | 0 mismatches |
 | S5 | Monthly running cost | $0 (custom domain optional, paid separately) |
@@ -152,7 +152,7 @@ Contact lives in the footer and on Home. No separate page.
 |------|-------------|
 | Accessibility | WCAG 2.2 AA. Keyboard nav, visible focus, contrast ≥ 4.5:1, `prefers-reduced-motion` respected. |
 | Readability (owner is dyslexic, many readers skim) | Body text 18px min, line height 1.6, line length ≤ 70ch, left-aligned, no justified text, no italics for long text, sans-serif. Short paragraphs. Offer a "Comfort mode" toggle (larger spacing, Atkinson Hyperlegible font). |
-| Performance | Static by default. No client JS on pages that don't need it. LCP < 2.0 s on 4G. Total JS < 100 KB gzipped on Home. |
+| Performance | Static by default. No client JS on pages that don't need it. On PageSpeed Insights (mobile) of the production URL: LCP ≤ 2.5 s, CLS ≤ 0.1, and the four Lighthouse scores in S2. Site-owned JS ≤ 25 KB gzipped, not counting React and the Next.js runtime. Same targets as CLAUDE.md rule 9. |
 | SEO | Per-page metadata, Open Graph images (generated with `next/og`), `sitemap.xml`, `robots.txt`, JSON-LD `Person` on Home. |
 | Security | Security headers in `next.config` (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy). No secrets in repo; gitleaks in CI. Dependabot on. |
 | Theming | Light + dark, follows system, manual toggle. |
@@ -398,7 +398,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 | M3 | All pages built, responsive, light/dark | Manual check at 360px and 1440px |
 | M4 | Medium + GitHub data fetch | Writing page lists 11 posts |
 | M5 | Accessibility, SEO, security headers | Lighthouse ≥ 95 ×4, securityheaders.com grade A |
-| M6 | Launch | PR from `main` to `production` merged (the only way production changes). Custom domain (optional), LinkedIn + CV link to site |
+| M6 | Launch ✅ done (owner, 17 Dec 2026; first release PR #25) | PR from `main` to `production` merged (the only way production changes). Custom domain (optional), LinkedIn + CV link to site |
 
 ## 13. Risks
 
