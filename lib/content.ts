@@ -1,5 +1,7 @@
 import { certs } from "../content/certs";
 import { jobs } from "../content/experience";
+import type { Testimonial } from "../content/schema";
+import { testimonials } from "../content/testimonials";
 import { labs } from "../content/labs";
 import { otherWork } from "../content/other-work";
 import { articlesFallback } from "../content/articles";
@@ -8,6 +10,11 @@ import { visible } from "./visibility";
 
 export function getJobs() {
   return visible(jobs);
+}
+
+// Testimonials need both flags, in every environment (previews too). No draft badge path.
+export function getTestimonials(items: Testimonial[] = testimonials) {
+  return items.filter((item) => item.consent && item.verified);
 }
 
 export function getLabs() {

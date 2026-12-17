@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { JobEntry } from "@/components/JobEntry";
 import { Tags } from "@/components/Tags";
+import { Testimonials } from "@/components/Testimonials";
 import { education, headline, sideWork } from "@/content/experience";
-import { getCerts, getJobs } from "@/lib/content";
+import { getCerts, getJobs, getTestimonials } from "@/lib/content";
 import { formatDate, formatRange } from "@/lib/dates";
 
 export const metadata: Metadata = {
@@ -69,6 +70,8 @@ export default function Experience() {
           </li>
         ))}
       </ul>
+
+      <Testimonials items={getTestimonials()} />
     </>
   );
 }
