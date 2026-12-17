@@ -93,7 +93,7 @@ export const jobs: Job[] = [
     type: "full-time",
     title: "DevOps Engineer",
     start: "2022-05",
-    end: "2026-03",
+    end: "2025-10",
     claims: [
       {
         text: "Automated build, test and deploy workflows with Jenkins and GitLab CI/CD.",
