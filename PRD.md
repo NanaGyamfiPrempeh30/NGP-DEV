@@ -1,6 +1,6 @@
 # PRD: Yaw Nana Gyamfi Prempeh Portfolio (Online CV)
 
-Version 1.10 · 17 Dec 2026 · Owner: Yaw Nana Gyamfi Prempeh (NGP-Dev)
+Version 1.11 · 17 Dec 2026 · Owner: Yaw Nana Gyamfi Prempeh (NGP-Dev)
 Build tool: Claude Code. Read `CLAUDE.md` first, then this file.
 
 ---
@@ -18,7 +18,7 @@ One public site that is the single source of truth for my career. Every claim on
 | # | Metric | Target |
 |---|--------|--------|
 | S1 | Every project and job bullet with a number has an evidence link | 100% (build fails otherwise) |
-| S2 | Lighthouse (mobile): Performance, Accessibility, Best Practices, SEO | All ≥ 95 |
+| S2 | Lighthouse on PageSpeed Insights (mobile), public production URL: Performance, Accessibility, Best Practices, SEO | All ≥ 95 |
 | S3 | Time for a recruiter to reach a repo or article from the home page | ≤ 2 clicks |
 | S4 | Dates, titles and schools match the downloadable CV exactly | 0 mismatches |
 | S5 | Monthly running cost | $0 (custom domain optional, paid separately) |
@@ -52,7 +52,7 @@ One public site that is the single source of truth for my career. Every claim on
 | Styling | Tailwind CSS (latest stable) | Use design tokens in CSS variables. |
 | Content | MDX + JSON/TS files in `/content`, validated with Zod | Schema in section 9. |
 | Hosting | Vercel Hobby (free) | Allowed: Hobby is for personal, non-commercial use. A personal portfolio fits. Limits: 100 GB transfer, 1M function invocations, 100 deploys/day. |
-| Source | GitHub repo `NanaGyamfiPrempeh30/portfolio` (public) | The repo itself is a portfolio piece. |
+| Source | GitHub repo `NanaGyamfiPrempeh30/NGP-DEV` (public) | The repo itself is a portfolio piece. |
 | CI | GitHub Actions (free for public repos) | Lint, typecheck, test, build, Lighthouse CI, link check, secret scan. |
 | Analytics | Vercel Web Analytics (Hobby: 50k events/month) | Cookieless. |
 | Design | UI/UX plugin installed in Claude Code + `frontend-design` skill | Confirm the plugin name with `/plugin` before use. |
@@ -79,12 +79,14 @@ Contact lives in the footer and on Home. No separate page.
 - **Proof strip:** 4 live numbers pulled from data, each a link. Example: "53★ on k8s-devsecops", "11 Medium articles", "3 published MCP servers", "453 tests on k8s-troubleshoot-mcp". Only numbers that are verified (see section 11).
 - 3 featured projects (flag `featured: true`).
 - Testimonials, below featured projects. Same component, data and consent rule as on Experience (§7.2).
-- Latest 2 Medium articles.
-- CTA buttons: Download CV, Email me, GitHub.
+- Experience timeline: each job's dates, title, company, country and type, with a link to /experience.
+- Latest 3 Medium articles.
+- Buttons: View projects, Download CV. A row of profile links (GitHub, LinkedIn, Medium, X, Email) sits under them.
+- Order on the page: hero, proof strip, featured projects, testimonials, experience, writing.
 
 ### 7.2 Experience
 - Vertical timeline, newest first. One entry per job in `content/experience.ts`.
-- Each entry: company, country, mode (remote/hybrid/onsite), title, dates, 3 to 5 bullets, stack tags.
+- Each entry: company, country, mode (remote/hybrid/onsite), title, dates, 2 to 5 bullets (the schema allows 2), stack tags.
 - Bullets with a number must have `evidence` or be marked `internal: true` (shown without a link, max 1 per job).
 - Overlapping jobs must show a label: "Part-time" or "Contract". The build warns on any overlap without a label.
 - **Testimonials** at the bottom of the page (also on Home, §7.1). Static entries in `content/testimonials.ts`, validated with Zod (`Testimonial`, §9).
@@ -124,7 +126,9 @@ Contact lives in the footer and on Home. No separate page.
     - 28 May 2026: https://x.com/y_nagprem/status/2060043859908796774
     - 18 Jun 2026: https://x.com/y_nagprem/status/2067647333651632526
   - Show the series as a dated timeline, each entry linking to its post. Use the click-to-load facade for any embed.
-- **Being mentored:** Wilson Mar (Ambient Weather MCP). Link his site, with his consent.
+- **Being mentored:**
+  - Dr. Fredrick Ayivor, early in my DevOps career. Name and the owner's words only: no link, employer, role or dates (owner, 14 Oct 2026).
+  - Wilson Mar (Ambient Weather MCP). Link his site, with his consent.
 
 ### 7.6 Beyond Code
 - Drone flying: listed as a hobby, with a plain link to TikTok @ngp_dronelens. No embed, no thumbnail, no licence line, no flight count (owner, 8 Oct).
@@ -148,7 +152,7 @@ Contact lives in the footer and on Home. No separate page.
 |------|-------------|
 | Accessibility | WCAG 2.2 AA. Keyboard nav, visible focus, contrast ≥ 4.5:1, `prefers-reduced-motion` respected. |
 | Readability (owner is dyslexic, many readers skim) | Body text 18px min, line height 1.6, line length ≤ 70ch, left-aligned, no justified text, no italics for long text, sans-serif. Short paragraphs. Offer a "Comfort mode" toggle (larger spacing, Atkinson Hyperlegible font). |
-| Performance | Static by default. No client JS on pages that don't need it. LCP < 2.0 s on 4G. Total JS < 100 KB gzipped on Home. |
+| Performance | Static by default. No client JS on pages that don't need it. On PageSpeed Insights (mobile) of the production URL: LCP ≤ 2.5 s, CLS ≤ 0.1, and the four Lighthouse scores in S2. Site-owned JS ≤ 25 KB gzipped, not counting React and the Next.js runtime. Same targets as CLAUDE.md rule 9. |
 | SEO | Per-page metadata, Open Graph images (generated with `next/og`), `sitemap.xml`, `robots.txt`, JSON-LD `Person` on Home. |
 | Security | Security headers in `next.config` (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy). No secrets in repo; gitleaks in CI. Dependabot on. |
 | Theming | Light + dark, follows system, manual toggle. |
@@ -245,7 +249,7 @@ const DesignWork = z.object({
 
 ## 10. Content inventory (updated 5 Oct 2026)
 
-Source of truth for jobs, dates, titles and education: `YNGP_CV.pdf` (5 Oct 2026). LinkedIn is not a source.
+Source of truth for jobs, dates, titles and education: `YNGP_CV.pdf` (5 Oct 2026), plus later owner corrections logged in §11.1 (TES end date, 17 Dec 2026). The public CV PDF is printed from /cv, so site and PDF match. LinkedIn is not a source.
 Status key: ✅ verified · ❓ need owner input
 
 ### 10.1 Experience
@@ -315,9 +319,9 @@ Unchanged. Pull from RSS. EKS title fixed by owner.
 ### 10.4 Mentoring, hobbies
 - Teaching cohort: dropped from the site (owner decision, 5 Oct).
 - Mentee: see §7.5.
-- Mentored by Wilson Mar ✅
+- Mentored by Dr. Fredrick Ayivor ✅ and Wilson Mar ✅
 - Drone flying: hobby, TikTok @ngp_dronelens link only ✅
-- Graphic design ❓ samples.
+- Graphic design ✅ samples supplied; gallery data in `content/design.ts` (§7.6 rules apply).
 
 ### 10.5 Case study notes: rural bank portal
 
@@ -368,7 +372,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 - Clients named (owner approved): TKA Auto's & Logistics, Ten Forward International Group, Abokobi Rural Bank. Set `canNameClient: true` for these three only.
 - afarmforme stack: Bootstrap, JavaScript, HTML (frontend).
 - Mentoring series: 6 X posts, 18 Apr to 18 Jun 2026 (§7.5). Mentee agreed to be named (Clinton).
-- Bank page: hidden until the owner confirms the bank's portal repo is private. Not a launch blocker (owner, 8 Oct). A test proves the page and card are absent from the production build.
+- Bank page: published. Its text must stay identical to the ticked checklist (PR #25, comment 6325686300); any change needs a new checklist and ticks. `bank-page.test.ts` blocks the bank's private details (repo, handles, IPs, domains) from the site.
 - Clinton confirmed he is happy to be named by first name (8 Oct). Mentoring stays shown as paused.
 - Public CV rebuilt without unsourced percentages, fact-checked against repos and articles before the edit. Site and CV now agree.
 - AuditTrack and on-premise-to-multi-cloud: dropped from the site (owner, 7 Oct). Boto3: Writing entry only. Three-tier: moved to Practice labs, credited to Aman Pathak. py-guardian-ops: "Other work" card only.
@@ -381,7 +385,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 - `NGP-DEV` renamed to `devops-labs` (done 5 Oct, 9 branches verified). The new `NGP-DEV` repo is this portfolio.
 
 ### 11.2 Still open (not launch blockers)
-1. **Bank page hidden.** It stays hidden until the owner confirms the bank's portal repo is private.
+1. ~~**Bank page hidden.**~~ Resolved: the page is published (§11.1).
 2. Bank portal code. Owner wrote most of it unpaid, as a favour, and owns his code. Plan: mirror the bank's portal repo (with history) into a private repo under his account, after a gitleaks scan of the full history. It stays private while it runs the bank's live system. The portfolio still never links it.
 
 ## 12. Milestones
@@ -394,7 +398,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 | M3 | All pages built, responsive, light/dark | Manual check at 360px and 1440px |
 | M4 | Medium + GitHub data fetch | Writing page lists 11 posts |
 | M5 | Accessibility, SEO, security headers | Lighthouse ≥ 95 ×4, securityheaders.com grade A |
-| M6 | Launch | PR from `main` to `production` merged (the only way production changes). Custom domain (optional), LinkedIn + CV link to site |
+| M6 | Launch ✅ done (owner, 17 Dec 2026; first release PR #25) | PR from `main` to `production` merged (the only way production changes). Custom domain (optional), LinkedIn + CV link to site |
 
 ## 13. Risks
 
