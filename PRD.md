@@ -252,7 +252,7 @@ Status key: ✅ verified · ❓ need owner input
 
 | Company | Title | Type | Dates | Status |
 |---------|-------|------|-------|--------|
-| Bosonit (Spain), end client ECDC | DevSecOps Engineer | Contract, hybrid / remote from Ghana | Nov 2025 to Jan 2026 | ✅ |
+| Bosonit (Spain), end client an EU public-health agency (not named) | DevSecOps Engineer | Contract, hybrid / remote from Ghana | Nov 2025 to Jan 2026 | ✅ |
 | Algo AI (Canada) | Lead DevOps Engineer | Part-time, remote | Aug 2025 to Oct 2025 | ✅ |
 | Technology Excellence Services (USA) | DevOps Engineer | Full-time, remote | May 2022 to Oct 2025 | ✅ |
 | Blue Turtle Technologies (South Africa) | Platform Infrastructure Engineer | Full-time, remote | May 2020 to Apr 2022 | ✅ |
@@ -267,11 +267,11 @@ Status key: ✅ verified · ❓ need owner input
 
 **Approved job claims.** Use these, not the old CV bullets. Every unsourced percentage is removed (see `METRICS.md`).
 
-Bosonit (client named: ECDC)
-- Built ECDC's compliance platform cluster on IONOS Cloud from scratch with Terraform and Ansible. Sole DevSecOps engineer. → evidence: IONOS article
+Bosonit (client not named: "EU public-health agency")
+- Built an EU public-health agency's compliance platform cluster on IONOS Cloud from scratch with Terraform and Ansible. Sole DevSecOps engineer. → evidence: IONOS article
 - Locked access down: 3 nodes, no public IPs, one bastion running OpenVPN as the only way in. → IONOS article
 - Traefik ingress behind MetalLB. HAProxy in TCP mode on the bastion as reverse proxy to the nodes. → IONOS article
-- cert-manager with a self-signed CA for cluster services; Let's Encrypt HTTP-01 tested on a dummy domain (`hello.ecdc.es`). → IONOS article
+- cert-manager with a self-signed CA for cluster services; Let's Encrypt HTTP-01 tested on a dummy domain. → IONOS article
 - 7-stage Azure DevOps pipeline: provision, bootstrap, deploy. → `internal: true`
 - Vault on NFS with External Secrets Operator, ArgoCD, KEDA, Prometheus and Grafana. → IONOS article
 - Eclipse Tractus-X EDC with custom Helm values and Vault integration. → `internal: true`
@@ -291,7 +291,7 @@ Technology Excellence Services · Blue Turtle · Tigo
 |---------|------|-------|--------|
 | k8s-devsecops (kubeadm, Calico, MetalLB, Traefik, Vault, ESO, ArgoCD, Prometheus/Grafana on AWS) | open-source | Repo 53★ 19 forks · Medium 16 Jan 2026 | ✅ **feature** |
 | k8s-troubleshoot-mcp (16 read-only tools, RBAC boundary, prompt-injection escaping, **453 passing tests**, 6 bugs found on a live cluster) | open-source | Repo (MIT) · Medium 28 Aug 2026 · Glama | ✅ **feature** |
-| ECDC Kubernetes on IONOS | work | Medium 9 Jun 2026 | ✅ **feature** |
+| EU public-health agency Kubernetes on IONOS | work | Medium 9 Jun 2026 | ✅ **feature** |
 | TKA Auto's & Logistics: marketing site, customer tracking portal, admin dashboard for a US auction car import business (Copart, IAAI, Manheim to Ghana). Next.js, TypeScript, Supabase, Vercel | client | Live site tka-auto-logistics.vercel.app · Repo | ✅ role: software engineer and graphic designer · ✅ named |
 | ambient-weather-mcp (FastMCP, 60 s cache, Docker Hub, mcp.so, GHCR) | open-source | Repo · Docker Hub · mcp.so · Medium 25 May 2026 | ✅ |
 | eks-karpenter-gitops-bench (EKS, Karpenter, ArgoCD, Tenki CI, 86 Terraform resources) | open-source | Repo 3★ 5 forks · Medium 22 Jan 2026 | ✅ |
@@ -356,7 +356,7 @@ Link every profile directly. No verification needed; they are the owner's own UR
 ### 11.1 Decided (5 Oct 2026)
 - CV is the only source for dates. Overlaps are labelled (Algo part-time, Bosonit contract).
 - Years: 6+ in DevOps from Blue Turtle (May 2020).
-- Bosonit: Traefik is the ingress controller. HAProxy is a reverse proxy on the bastion. Client is ECDC; `hello.ecdc.es` was a test domain.
+- Bosonit: Traefik is the ingress controller. HAProxy is a reverse proxy on the bastion. The client is an EU public-health agency and is not named: no written permission (owner, 17 Dec 2026). The Let's Encrypt test used a dummy domain.
 - MCP server: 453 passing tests.
 - GXDCH: "9 of 12 tests passing". Not 80%. Rounding 75 up to 80 is the same problem as the old 90%+.
 - Email: proton.me only.
