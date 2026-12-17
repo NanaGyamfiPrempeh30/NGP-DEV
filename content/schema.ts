@@ -87,6 +87,19 @@ export const Cert = z.object({
   verifyUrl: z.string().url().optional(),
 });
 
+// Quotes are the giver's own words: stored and shown exactly as written, never edited.
+// Shown only when both consent and verified are true, in every environment.
+export const Testimonial = z.object({
+  name: z.string().min(1),
+  role: z.string().min(1),
+  company: z.string().min(1),
+  relationship: z.string().min(1), // e.g. "Former employer and mentor"
+  quote: z.string().min(1),
+  profileUrl: z.string().url().optional(),
+  consent: z.boolean(), // the giver agreed to be published, with their name
+  verified: z.boolean(), // the owner checked the quote and details match what the giver sent
+});
+
 export type Evidence = z.infer<typeof Evidence>;
 export type Claim = z.infer<typeof Claim>;
 export type Project = z.infer<typeof Project>;
@@ -94,3 +107,4 @@ export type Job = z.infer<typeof Job>;
 export type Lab = z.infer<typeof Lab>;
 export type OtherWork = z.infer<typeof OtherWork>;
 export type Cert = z.infer<typeof Cert>;
+export type Testimonial = z.infer<typeof Testimonial>;

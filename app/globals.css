@@ -1785,3 +1785,27 @@ main > section > h2::before {
     padding: 0 0.35rem;
   }
 }
+
+/* Testimonials (bottom of /experience). Upright text, no italics; a quiet accent rule marks the quote. */
+.testimonial {
+  margin: 0;
+}
+
+.testimonial blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 0;
+  max-width: var(--measure);
+  padding-left: var(--pad);
+}
+
+.testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.75rem;
+  padding-left: calc(var(--pad) + 3px);
+}
+
+.testimonial-name {
+  font-weight: 700;
+}

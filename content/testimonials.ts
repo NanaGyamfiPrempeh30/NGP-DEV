@@ -1,0 +1,27 @@
+import type { Testimonial } from "./schema";
+
+// Shown at the bottom of /experience, only when consent and verified are both true.
+// Quotes go in exactly as the giver wrote them. Do not edit, trim or "humanize" them.
+// Both entries ticked by the owner on PR #41 (comment 7790326951), 17 Dec 2026. No profile links.
+export const testimonials: Testimonial[] = [
+  {
+    name: "Dr. Fredrick Ayivor",
+    role: "CEO",
+    company: "Technology Excellence Services",
+    relationship: "Former employer and mentor",
+    quote:
+      "Nana was an exceptional, detail-oriented member of our team at TES. Humble, smart and resourceful, he was quick to learn new technologies and use them to improve our workflows. What I admire most is his persistence: he doesn't rest until the task is done or the problem is solved.",
+    consent: true,
+    verified: true,
+  },
+  {
+    name: "Prince Kofi Amofah",
+    role: "Lead Software Developer",
+    company: "Bosonit",
+    relationship: "Colleague",
+    quote:
+      "Working with Mr. Prempeh at Bosonit was a great experience. He understood the architecture well, yet stayed humble and listened carefully whenever we planned tasks or solved problems. I was stuck for weeks on part of a project involving an SSL certificate and trust anchor. He helped me fix the issue and taught me how it works.",
+    consent: true,
+    verified: true,
+  },
+];
