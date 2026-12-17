@@ -4,10 +4,11 @@ import Link from "next/link";
 import { BankFlowDiagram } from "@/components/BankFlowDiagram";
 import { IonosDiagram } from "@/components/IonosDiagram";
 import { ProjectCard } from "@/components/ProjectCard";
+import { Testimonials } from "@/components/Testimonials";
 import { SocialRow } from "@/components/SocialRow";
 import { headline } from "@/content/experience";
 import { cvPdf, location, proofStrip, roleLine, tagline } from "@/content/home";
-import { getArticles, getJobs } from "@/lib/content";
+import { getArticles, getJobs, getTestimonials } from "@/lib/content";
 import { formatDate, formatRange } from "@/lib/dates";
 import { heroPhoto } from "@/lib/hero";
 import { jsonLdScript, personJsonLd } from "@/lib/jsonld";
@@ -33,6 +34,8 @@ export default async function Home() {
         <div className="hero-text">
           <p className="eyebrow" style={{ "--i": 0 } as React.CSSProperties}>
             {roleLine}
+            <br />
+            {location}
           </p>
           <h1 style={{ "--i": 1 } as React.CSSProperties}>Yaw Nana Gyamfi Prempeh</h1>
           <p className="lede" style={{ "--i": 2 } as React.CSSProperties}>
@@ -134,6 +137,8 @@ export default async function Home() {
           </p>
         </section>
       ) : null}
+
+      <Testimonials items={getTestimonials()} />
 
       <section aria-labelledby="jobs-title">
         <h2 id="jobs-title">Experience</h2>
