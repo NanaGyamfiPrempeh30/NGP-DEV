@@ -37,6 +37,10 @@ describe("Testimonial schema", () => {
 describe("getTestimonials", () => {
   it("shows both ticked entries (PR #41 checklist)", () => {
     expect(getTestimonials().map((i) => i.company)).toEqual(["Technology Excellence Services", "Bosonit"]);
+    expect(getTestimonials().map((i) => [i.role, i.relationship])).toEqual([
+      ["Agentic AI Lead", "Former colleague and mentor"],
+      ["Software Engineer", "Colleague"],
+    ]);
   });
 
 

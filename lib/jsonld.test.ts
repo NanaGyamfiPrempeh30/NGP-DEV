@@ -8,7 +8,7 @@ describe("Person JSON-LD", () => {
     expect(person.name).toBe("Yaw Nana Gyamfi Prempeh");
     expect(person.jobTitle).toBe("DevSecOps Engineer");
     expect(person.email).toBe(`mailto:${email}`);
-    expect(person.address).toMatchObject({ addressLocality: "Accra", addressCountry: "Ghana" });
+    expect(person).not.toHaveProperty("address");
     const urls = profiles.map((p) => p.url);
     for (const url of person.sameAs) expect(urls).toContain(url);
     expect(person.sameAs).toContain("https://github.com/NanaGyamfiPrempeh30");

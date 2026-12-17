@@ -2,13 +2,15 @@ import type { Testimonial } from "./schema";
 
 // Shown at the bottom of /experience, only when consent and verified are both true.
 // Quotes go in exactly as the giver wrote them. Do not edit, trim or "humanize" them.
-// Both entries ticked by the owner on PR #41 (comment 7790326951), 17 Dec 2026. No profile links.
+// Both entries ticked by the owner on PR #41 (comment 7790326951), 17 Dec 2026.
+// Titles and relationship corrected by the owner, 17 Dec 2026. Quotes unchanged.
+// TODO(owner): LinkedIn profile links go in after the owner ticks them (CLAUDE.md rule 11).
 export const testimonials: Testimonial[] = [
   {
     name: "Dr. Fredrick Ayivor",
-    role: "CEO",
+    role: "Agentic AI Lead",
     company: "Technology Excellence Services",
-    relationship: "Former employer and mentor",
+    relationship: "Former colleague and mentor",
     quote:
       "Nana was an exceptional, detail-oriented member of our team at TES. Humble, smart and resourceful, he was quick to learn new technologies and use them to improve our workflows. What I admire most is his persistence: he doesn't rest until the task is done or the problem is solved.",
     consent: true,
@@ -16,7 +18,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Prince Kofi Amofah",
-    role: "Lead Software Developer",
+    role: "Software Engineer",
     company: "Bosonit",
     relationship: "Colleague",
     quote:

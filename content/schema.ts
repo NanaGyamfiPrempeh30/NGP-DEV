@@ -93,7 +93,7 @@ export const Testimonial = z.object({
   name: z.string().min(1),
   role: z.string().min(1),
   company: z.string().min(1),
-  relationship: z.string().min(1), // e.g. "Former employer and mentor"
+  relationship: z.string().min(1), // e.g. "Former colleague and mentor"
   quote: z.string().min(1),
   profileUrl: z.string().url().optional(),
   consent: z.boolean(), // the giver agreed to be published, with their name
