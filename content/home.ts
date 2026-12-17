@@ -1,5 +1,5 @@
 export const roleLine = "DevSecOps Engineer · Kubernetes · Terraform · AWS";
-export const location = "Accra, Ghana · remote";
+export const location = "Remote · UTC+0 · Works with EU and US teams";
 export const cvPdf = "/cv/YNGP_CV_public.pdf";
 // The /cv page and its PDF are rebuilt from the same content, so the date is the build date.
 export const cvUpdated = new Date().toISOString().slice(0, 10);
